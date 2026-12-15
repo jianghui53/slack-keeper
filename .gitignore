@@ -29,3 +29,6 @@ pnpm-debug.log*
 *.tmp
 *.temp
 ~$*
+
+# WorkBuddy 本地项目记忆（不进 git）
+.workbuddy/
