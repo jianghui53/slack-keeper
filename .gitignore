@@ -1,0 +1,31 @@
+# 依赖
+node_modules/
+.pnpm-store/
+
+# 构建产物
+dist/
+unpackage/
+build/
+out/
+
+# 本地环境 / 缓存
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*.suo
+*.user
+
+# 临时文件
+*.tmp
+*.temp
+~$*

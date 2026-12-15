@@ -1,0 +1,42 @@
+{
+  "name": "摸鱼研究所",
+  "appid": "",
+  "description": "把八分钟的摸鱼，养成一只猫。",
+  "versionName": "0.1.0",
+  "versionCode": "100",
+  "transformPx": true,
+  "vueVersion": "3",
+  "app-plus": {
+    "usingComponents": true,
+    "modules": {},
+    "distribute": {
+      "android": {
+        "packagename": "com.slacklab.moyu"
+      },
+      "ios": {
+        "bundleid": "com.slacklab.moyu"
+      },
+      "sdkConfigs": {}
+    }
+  },
+  "mp-weixin": {
+    "appid": "",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "postcss": true,
+      "minified": true
+    },
+    "usingComponents": true
+  },
+  "h5": {
+    "devServer": {
+      "port": 5173,
+      "disableHostCheck": true
+    },
+    "router": {
+      "mode": "hash",
+      "base": "./"
+    }
+  }
+}

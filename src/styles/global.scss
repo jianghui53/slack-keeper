@@ -1,0 +1,165 @@
+@use "@/design/tokens.scss" as *;
+
+// 全局 reset
+page, body, #app {
+  margin: 0;
+  padding: 0;
+  background: $bg;
+  color: $ink;
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  font-size: $fs-base;
+  -webkit-font-smoothing: antialiased;
+}
+
+view, text, button, input, scroll-view {
+  box-sizing: border-box;
+}
+
+button {
+  border: none;
+  background: transparent;
+  padding: 0;
+  line-height: inherit;
+  font-size: inherit;
+  &::after { border: none; }
+}
+
+// 页面容器：375 设计稿铺满，内容区留出底部 tab 高度
+.page {
+  min-height: 100vh;
+  background: $bg;
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-area {
+  height: calc(100vh - 44px);
+  overflow-y: auto;
+  padding: 0 $sp-5 120px;
+  box-sizing: border-box;
+}
+
+// 通用卡片
+.card {
+  background: $card;
+  border-radius: $r-xl;
+  box-shadow: $shadow-card;
+}
+
+// 水印大字
+.watermark {
+  @include watermark();
+}
+
+// 筛选胶囊
+.pill {
+  border-radius: $r-pill;
+  padding: 6px 14px;
+  font-size: $fs-base;
+  font-weight: $fw-medium;
+  background: #fff;
+  border: 1px solid $line;
+  color: $ink2;
+  &.on {
+    background: $ink;
+    color: #fff;
+    border-color: $ink;
+  }
+}
+
+// 小标题区
+.section-head {
+  @include section-head;
+  margin-top: $sp-6;
+
+  .en {
+    font-size: $fs-xs - 1px;
+    color: $ink2;
+    letter-spacing: 2px;
+    font-weight: $fw-bold;
+  }
+  .title {
+    font-size: $fs-2xl;
+    font-weight: $fw-black;
+    margin-top: 2px;
+  }
+  .more {
+    font-size: $fs-base;
+    color: $blue;
+    font-weight: $fw-bold;
+  }
+}
+
+.link {
+  font-size: $fs-base;
+  color: $blue;
+  font-weight: $fw-bold;
+}
+
+// 空态
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px $sp-4;
+  color: $ink2;
+  font-size: $fs-md;
+  text-align: center;
+
+  .empty-art {
+    width: 90px;
+    height: 90px;
+    opacity: .6;
+    margin-bottom: $sp-4;
+  }
+  .empty-sub {
+    font-size: $fs-sm;
+    margin-top: $sp-2;
+    color: $ink2;
+  }
+}
+
+// 纸胶带装饰
+.tape {
+  position: absolute;
+  height: 20px;
+  width: 74px;
+  background: rgba(63, 207, 192, .42);
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  z-index: 2;
+}
+
+// 状态气泡
+.note-bubble {
+  background: $soft-coral;
+  color: $coral-d;
+  font-size: $fs-sm;
+  font-weight: $fw-bold;
+  padding: 7px 10px;
+  border-radius: 10px 10px 10px 2px;
+  transform: rotate(3deg);
+}
+
+// 通用主按钮
+.cta-coral {
+  background: $coral;
+  color: #fff;
+  border-radius: $r-lg;
+  text-align: center;
+  font-size: $fs-lg;
+  font-weight: $fw-black;
+  letter-spacing: 1px;
+  padding: $sp-4;
+  box-shadow: $shadow-btn;
+}
+.cta-violet {
+  background: $violet;
+  color: #fff;
+  border-radius: $r-lg;
+  padding: $sp-4;
+  font-weight: $fw-heavy;
+  box-shadow: 0 6px 0 #7d5ce0, 0 10px 18px rgba(155, 123, 255, .3);
+}

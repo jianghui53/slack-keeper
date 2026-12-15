@@ -1,0 +1,4 @@
+// uni-app 会把本文件的变量自动注入到所有组件的 <style lang="scss"> 中。
+// 注意：uni-app 会把本文件注入到每个组件的 style 顶部，
+// 因此必须用 @/ 绝对别名，不能用相对路径（相对页面目录会解析失败）。
+@use "@/design/tokens.scss" as *;

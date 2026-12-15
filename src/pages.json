@@ -1,0 +1,25 @@
+{
+  "pages": [
+    { "path": "pages/today/index", "style": { "navigationStyle": "custom", "backgroundColor": "#F5F7FA" } },
+    { "path": "pages/observe/index", "style": { "navigationStyle": "custom", "backgroundColor": "#F5F7FA" } },
+    { "path": "pages/toybox/index", "style": { "navigationStyle": "custom", "backgroundColor": "#F5F7FA" } },
+    { "path": "pages/pet/home", "style": { "navigationStyle": "custom", "backgroundColor": "#F5F7FA" } },
+    { "path": "pages/mine/index", "style": { "navigationStyle": "custom", "backgroundColor": "#F5F7FA" } },
+    { "path": "pages/guide/index", "style": { "navigationStyle": "custom", "backgroundColor": "#F5F7FA" } },
+    { "path": "pages/checkin/index", "style": { "navigationStyle": "custom", "backgroundColor": "#F5F7FA" } },
+    { "path": "pages/toy/play", "style": { "navigationStyle": "custom", "backgroundColor": "#F5F7FA" } },
+    { "path": "pages/pet/shop", "style": { "navigationStyle": "custom", "backgroundColor": "#F5F7FA" } },
+    { "path": "pages/pet/collection", "style": { "navigationStyle": "custom", "backgroundColor": "#F5F7FA" } },
+    { "path": "pages/mine/collection", "style": { "navigationStyle": "custom", "backgroundColor": "#F5F7FA" } },
+    { "path": "pages/mine/stickers", "style": { "navigationStyle": "custom", "backgroundColor": "#F5F7FA" } },
+    { "path": "pages/mine/report", "style": { "navigationStyle": "custom", "backgroundColor": "#F5F7FA" } },
+    { "path": "pages/mine/settings", "style": { "navigationStyle": "custom", "backgroundColor": "#F5F7FA" } }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "摸鱼研究所",
+    "navigationBarBackgroundColor": "#F5F7FA",
+    "backgroundColor": "#F5F7FA",
+    "enablePullDownRefresh": false
+  }
+}
