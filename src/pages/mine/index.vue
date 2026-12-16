@@ -33,7 +33,7 @@
         </view>
       </view>
 
-      <view class="tip">喝口水也是正经实验。</view>
+      <view class="tip">续命一口，也是正经实验。</view>
     </view>
     <AppTabBar :current="4" />
   </view>

@@ -18,7 +18,6 @@
           <view><text class="b">{{ stats.toyCount }}</text><text class="s">玩具箱</text></view>
           <view><text class="b">{{ coin.todayEarned }}</text><text class="s">今日猫币</text></view>
         </view>
-        <view class="ryellow" @click="coming">生成今日观察小报 →</view>
       </view>
 
       <view class="week">
@@ -81,9 +80,6 @@ const week = computed(() => {
 })
 const weekTotal = computed(() => week.value.reduce((sum, d) => sum + d.value, 0))
 
-function coming() {
-  uni.showToast({ title: '小报生成即将开放', icon: 'none' })
-}
 function back() { uni.navigateBack() }
 </script>
 
@@ -118,16 +114,6 @@ function back() { uni.navigateBack() }
   .rnums { display: flex; justify-content: space-around; margin-top: 18px; text-align: center; }
   .rnums .b { display: block; font-size: $fs-2xl; font-weight: $fw-black; }
   .rnums .s { display: block; font-size: $fs-xs; color: #aab0c8; }
-  .ryellow {
-    margin-top: 16px;
-    background: $lemon;
-    color: $ink;
-    border-radius: $r-md;
-    padding: 12px;
-    text-align: center;
-    font-size: $fs-md;
-    font-weight: $fw-black;
-  }
 }
 
 .week {

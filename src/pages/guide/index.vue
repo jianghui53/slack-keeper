@@ -5,7 +5,7 @@
       <view class="logo">研</view>
       <text class="en">SLACK LAB · 初次见面</text>
       <view class="title">欢迎来到<br>摸鱼研究所</view>
-      <text class="desc">先选一只研究伙伴，再开始你的观察记录。</text>
+      <text class="desc">带上你的研究伙伴，开始你的观察记录。</text>
 
       <view class="pets">
         <view

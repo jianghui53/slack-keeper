@@ -16,7 +16,7 @@
       <view class="hero">
         <text class="watermark">OBSERVE</text>
         <view class="hero-h1">今日<text class="hi">观察记录</text></view>
-        <text class="lead">喝口水也是正经实验。记录你今天的小小摸鱼。</text>
+        <text class="lead">续命一口，也是正经实验。记录你今天的小小摸鱼。</text>
         <view class="note">研究员，今天想撸{{ user.activeBreedName }}吗？</view>
         <view class="pet-art">
           <PetAvatar :breed="user.activePet" :size="132" />

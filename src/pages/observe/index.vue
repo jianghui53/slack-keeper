@@ -5,7 +5,7 @@
       <view class="listhead">
         <text class="watermark">ITEMS</text>
         <text class="en">OBSERVATION ITEMS / 08</text>
-        <view class="title">十八般摸鱼</view>
+        <view class="title">划水图鉴</view>
         <text class="desc">挑一个，理直气壮地去做。</text>
       </view>
 
@@ -33,7 +33,7 @@
       <view v-else class="empty">
         <AppIcon :svg="emptySvg" :size="90" />
         <text>这个时长暂时没有观察项目</text>
-        <text class="empty-sub">换个筛选看看，或者先喝口水？</text>
+        <text class="empty-sub">换个筛选看看，或者先续命一口？</text>
       </view>
     </view>
     <AppTabBar :current="1" />
@@ -57,7 +57,6 @@ const filters = [
   { key: 'all', label: '全部' },
   { key: 'short', label: '1 分钟' },
   { key: 'mid', label: '5 分钟' },
-  { key: 'long', label: '10 分钟+' },
 ]
 
 // 让冷却剩余时间随时钟刷新（不依赖页面重进）
@@ -70,8 +69,7 @@ const filtered = computed(() => {
   void tick.value
   return behaviors.filter((b) => {
     if (activeFilter.value === 'short') return b.durationMin <= 2
-    if (activeFilter.value === 'mid') return b.durationMin >= 5 && b.durationMin < 10
-    if (activeFilter.value === 'long') return b.durationMin >= 10
+    if (activeFilter.value === 'mid') return b.durationMin >= 5
     return true
   })
 })

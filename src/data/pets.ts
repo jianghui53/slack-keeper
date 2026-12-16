@@ -139,7 +139,7 @@ export const comingSoonBreeds: BreedDef[] = breeds.filter((b) => b.hidden)
 // 行为落地反馈：完成某行为后宠物的小反应
 export const behaviorLines: Record<string, string> = {
   hydrate: '咕咚……本宠物也渴了 🐟',
-  stretch: '伸个懒腰，舒服～',
+  stretch: '自检完毕，状态良好～',
   window: '窗外有小鸟！喵！',
   breathe: '呼——放松，放松。',
   tidy: '桌面干净，本宠物满意。',

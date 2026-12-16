@@ -3,44 +3,44 @@ import type { BehaviorItem } from '@/types'
 // MVP 8 项现实行为：短时长 light（1 秒反馈），长时长 timer（可锁屏计时）
 export const behaviors: BehaviorItem[] = [
   {
-    id: 'hydrate', name: '喝口水', enLabel: 'HYDRATE', durationMin: 1, coin: 5,
+    id: 'hydrate', name: '续命一口', enLabel: 'SIP', durationMin: 1, coin: 5,
     verifyType: 'light', cooldownMin: 1, dailyLimit: 12,
-    desc: '咕咚一口，续命成功。', icon: 'water', tone: 'coral',
+    desc: '水是生命之源，也是摸鱼的借口。', icon: 'water', tone: 'coral',
   },
   {
-    id: 'stretch', name: '伸个懒腰', enLabel: 'STRETCH', durationMin: 1, coin: 5,
+    id: 'stretch', name: '开机自检', enLabel: 'BOOT', durationMin: 1, coin: 5,
     verifyType: 'light', cooldownMin: 1, dailyLimit: 12,
-    desc: '把僵硬的肩颈还给自己。', icon: 'stretch', tone: 'mint',
+    desc: '活动一下关节，确认本人还活着。', icon: 'stretch', tone: 'mint',
   },
   {
-    id: 'window', name: '看看窗外', enLabel: 'WINDOW', durationMin: 2, coin: 10,
+    id: 'window', name: '云考勤', enLabel: 'CLOUD PUNCH', durationMin: 2, coin: 10,
     verifyType: 'light', cooldownMin: 2, dailyLimit: 8,
-    desc: '远眺 20 尺，眼睛谢谢你。', icon: 'window', tone: 'blue',
+    desc: '盯云两分钟，算我在岗。', icon: 'window', tone: 'blue',
   },
   {
-    id: 'breathe', name: '深呼吸', enLabel: 'BREATHE', durationMin: 2, coin: 10,
+    id: 'breathe', name: '离线重启', enLabel: 'REBOOT', durationMin: 2, coin: 10,
     verifyType: 'light', cooldownMin: 2, dailyLimit: 8,
-    desc: '吸气—屏住—呼气，跟着做。', icon: 'breathe', tone: 'lemon',
+    desc: '吸—呼—，把工位的怨气吐出去。', icon: 'breathe', tone: 'lemon',
   },
   {
-    id: 'tidy', name: '收拾工位', enLabel: 'TIDY', durationMin: 5, coin: 25,
+    id: 'tidy', name: '工位考古', enLabel: 'DESK DIG', durationMin: 5, coin: 25,
     verifyType: 'timer', cooldownMin: 5, dailyLimit: 4,
-    desc: '桌面清爽，脑子也清爽。', icon: 'tidy', tone: 'coral',
+    desc: '从文件堆里挖出上周的自己。', icon: 'tidy', tone: 'coral',
   },
   {
-    id: 'walk', name: '起身走走', enLabel: 'WALK', durationMin: 5, coin: 25,
+    id: 'walk', name: '合法离席', enLabel: 'AWAY', durationMin: 5, coin: 25,
     verifyType: 'timer', cooldownMin: 5, dailyLimit: 4,
-    desc: '离开椅子，地球转了一圈。', icon: 'walk', tone: 'mint',
+    desc: '去接水的路上，顺便环游了公司一圈。', icon: 'walk', tone: 'mint',
   },
   {
-    id: 'tea', name: '去趟茶水间', enLabel: 'TEA BREAK', durationMin: 5, coin: 25,
+    id: 'tea', name: '茶水间情报站', enLabel: 'INTEL', durationMin: 5, coin: 25,
     verifyType: 'timer', cooldownMin: 5, dailyLimit: 4,
-    desc: '顺便给动物们带点吃的。', icon: 'tea', tone: 'blue',
+    desc: '这里才是公司的真实数据中心。', icon: 'tea', tone: 'blue',
   },
   {
-    id: 'pet', name: '摸摸宠物', enLabel: 'PET', durationMin: 1, coin: 5,
+    id: 'pet', name: '吸猫充电', enLabel: 'CAT CHARGE', durationMin: 1, coin: 5,
     verifyType: 'light', cooldownMin: 1, dailyLimit: 12,
-    desc: '撸猫一分钟，烦恼少一半。', icon: 'pet', tone: 'lemon',
+    desc: '撸一把，电量回到 60%。', icon: 'pet', tone: 'lemon',
   },
 ]
 
