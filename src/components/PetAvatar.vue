@@ -1,7 +1,8 @@
 <template>
-  <view :class="['pet', animate && 'breathe']" :style="{ width: size + 'px', height: size + 'px' }">
+  <view :class="['pet', animate && !isKitten && 'breathe']" :style="{ width: size + 'px', height: size + 'px' }">
+    <KittenActor ref="kitten" v-if="isKitten" :animate="animate" :action="action" :level="level ?? store.view(breed).level" />
     <image
-      v-if="!failed"
+      v-else-if="!failed"
       class="img"
       :src="asset"
       :style="{ width: size + 'px', height: size + 'px' }"
@@ -14,13 +15,19 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { getBreed } from '@/data/pets'
+import KittenActor from './KittenActor.vue'
+import { usePetStore } from '@/stores/pet'
+import { getBreed, STARTER_BREED } from '@/data/pets'
 
 const props = withDefaults(
-  defineProps<{ breed: string; size?: number; animate?: boolean }>(),
-  { size: 180, animate: true },
+  defineProps<{ breed: string; size?: number; animate?: boolean; level?: number; action?: 'idle' | 'drink' | 'jump' }>(),
+  { size: 180, animate: true, action: 'idle' },
 )
 
+const kitten = ref<InstanceType<typeof KittenActor>>()
+defineExpose({ pat: () => kitten.value?.pat() })
+const store = usePetStore()
+const isKitten = computed(() => props.breed === STARTER_BREED)
 const failed = ref(false)
 const asset = computed(() => getBreed(props.breed).asset)
 const fallbackEmoji = computed(() => (getBreed(props.breed).species === 'cat' ? '🐱' : '🐶'))

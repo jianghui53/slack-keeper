@@ -15,6 +15,8 @@ const COST: Record<Action, number> = { feed: 10, play: 20, bath: 15, touch: 0 }
 export const usePetStore = defineStore('pet', () => {
   const pets = ref<Record<string, Pet>>(storage.readPets())
 
+  const celebration = ref<{ breed: string; from: number; coins: number; exp: number } | null>(null)
+
   function persist() {
     storage.writePets(pets.value)
   }
@@ -92,9 +94,10 @@ export const usePetStore = defineStore('pet', () => {
 
   // 清空数据后重置内存中的宠物状态，避免旧数据被重新写回存储。
   function reset() {
+    celebration.value = null
     pets.value = {}
     persist()
   }
 
-  return { pets, ensure, get, view, decay, interact, addExp, reset }
+  return { pets, celebration, ensure, get, view, decay, interact, addExp, reset }
 })

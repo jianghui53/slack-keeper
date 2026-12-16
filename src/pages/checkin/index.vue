@@ -16,6 +16,7 @@
           <view class="chip"><text class="k">时长</text><text class="v">{{ item.durationMin }} 分钟</text></view>
           <view class="chip y"><text class="k">猫币</text><text class="v">+{{ item.coin }}</text></view>
         </view>
+        <view class="exp-reward">完成后，当前伙伴获得 {{ item.durationMin }} 点经验</view>
         <view class="hint">
           <text class="hint-title">研究员须知</text>
           <text class="hint-text">{{ verifyHint }}</text>
@@ -33,15 +34,15 @@
       <view class="run-card card">
         <text class="en">OBSERVING / {{ item?.enLabel }}</text>
         <view v-if="item?.verifyType === 'light'" class="light-anim">
-          <view class="ring"></view>
-          <PetAvatar :breed="user.activePet" :size="120" />
+          <view v-if="!drinking" class="ring"></view>
+          <PetAvatar :breed="user.activePet" :size="drinking ? 180 : 120" :action="drinking ? 'drink' : 'idle'" />
         </view>
         <view v-else class="timer-box">
           <view class="clock">{{ formatClock(remainSec) }}</view>
           <text class="timer-tip">可以锁屏或切走，回来后长按收工</text>
           <view class="timer-bar"><view class="timer-fill" :style="{ width: timerPct + '%' }"></view></view>
         </view>
-        <text class="run-tip">{{ item?.verifyType === 'light' ? '正在记录这次小小摸鱼…' : '观察进行中，计时不会因锁屏重置。' }}</text>
+        <text class="run-tip">{{ item?.verifyType === 'light' ? (drinking ? '陪你一起喝口水～' : '正在记录这次小小摸鱼…') : '观察进行中，计时不会因锁屏重置。' }}</text>
       </view>
     </view>
 
@@ -69,6 +70,7 @@
     </view>
 
     <!-- 结果页 -->
+    <view v-else-if="phase === 'returning'" class="empty">回小窝啦…</view>
     <view v-else-if="phase === 'success'" class="success">
       <view class="result-card card">
         <text class="en">OBSERVATION LOGGED</text>
@@ -79,8 +81,9 @@
           <view class="bubble">{{ feedback }}</view>
         </view>
         <view class="result-meta">
-          <text>{{ item?.name }} · {{ item?.durationMin }} 分钟</text>
+          <text>{{ item?.name }} · {{ item?.durationMin }} 分钟 · 经验 +{{ item?.durationMin }}</text>
         </view>
+        <PetExperience :pet="petStore.view(user.activePet)" compact />
         <view class="btn-row">
           <view class="btn ghost" @click="goPet">回小窝</view>
           <view class="btn primary" @click="again">再来一次</view>
@@ -101,6 +104,7 @@ import { onLoad, onShow } from '@dcloudio/uni-app'
 import type { BehaviorItem } from '@/types'
 import AppStatusBar from '@/components/AppStatusBar.vue'
 import AppIcon from '@/components/AppIcon.vue'
+import PetExperience from '@/components/PetExperience.vue'
 import PetAvatar from '@/components/PetAvatar.vue'
 import { behaviorMap } from '@/data/behaviors'
 import { behaviorLines, speciesOf } from '@/data/pets'
@@ -117,9 +121,11 @@ const checkin = useCheckinStore()
 const petStore = usePetStore()
 
 const item = ref<BehaviorItem | null>(null)
-const phase = ref<'detail' | 'running' | 'confirming' | 'success'>('detail')
+const phase = ref<'detail' | 'running' | 'confirming' | 'returning' | 'success'>('detail')
 const earned = ref(0)
 const capped = ref(false)
+
+const drinking = computed(() => user.activePet === 'cat_huayuan' && item.value?.id === 'hydrate')
 const feedback = ref('')
 const remainSec = ref(0)
 const startedAt = ref(0)
@@ -179,7 +185,7 @@ function startObserve() {
   tick.value = Date.now()
 
   if (current.verifyType === 'light') {
-    lightTimer = setTimeout(() => finish(), 1000)
+    lightTimer = setTimeout(() => finish(), drinking.value ? 2800 : 1000)
   } else {
     remainSec.value = current.durationMin * 60
     tickTimer = setInterval(() => refreshTimer(), 500)
@@ -223,7 +229,7 @@ function endHold() {
 
 function finish() {
   const current = item.value
-  if (!current || phase.value === 'success') return
+  if (!current || (phase.value !== 'running' && phase.value !== 'confirming')) return
   cleanupTimers()
 
   const actual = coin.earn(current.coin)
@@ -236,9 +242,22 @@ function finish() {
     verifyType: current.verifyType,
     startedAt: startedAt.value || Date.now(),
   })
+  const from = petStore.view(user.activePet).level
   const leveled = petStore.addExp(user.activePet, current.durationMin)
   const base = behaviorLines[current.id] || speciesOf(user.activePet).lines[current.durationMin % 5]
-  feedback.value = leveled ? `升级啦！${base}` : base
+  feedback.value = base
+  if (leveled) {
+    phase.value = 'returning'
+    petStore.celebration = { breed: user.activePet, from, coins: actual, exp: current.durationMin }
+    uni.reLaunch({
+      url: '/pages/pet/home',
+      fail: () => {
+        phase.value = 'success'
+        feedback.value = '升级啦，回小窝看看吧！'
+      },
+    })
+    return
+  }
   phase.value = 'success'
 }
 
@@ -296,6 +315,7 @@ onUnmounted(cleanupTimers)
   .name { font-size: $fs-3xl; font-weight: $fw-black; margin-top: 2px; }
   .desc { display: block; font-size: $fs-base; color: $ink2; margin-top: 6px; }
 
+  .exp-reward { margin-top: 10px; color: $mint-d; font-size: $fs-sm; font-weight: $fw-bold; }
   .meta { display: flex; gap: 8px; margin-top: 16px; }
   .chip {
     flex: 1;

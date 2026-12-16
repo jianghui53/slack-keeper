@@ -36,13 +36,14 @@
         <image v-if="wallDecor" class="decor wall" :src="wallDecor" mode="aspectFit" />
         <image v-if="cornerDecor" class="decor corner" :src="cornerDecor" mode="aspectFit" />
         <image v-if="floorDecor" class="decor floor" :src="floorDecor" mode="aspectFit" />
-        <view class="lv">LV.{{ pet.level }} {{ levelName }}</view>
-        <view class="chat">{{ bubble }}</view>
-        <view class="bigpet">
-          <PetAvatar :breed="user.activePet" :size="180" />
+        <view class="lv">LV.{{ pet.level }} {{ levelName }}{{ growthStage }}</view>
+        <view class="chat" :class="{ raised: growthStage }">{{ bubble }}</view>
+        <view class="bigpet" :class="{ grown: growthStage }">
+          <PetAvatar ref="companion" :breed="user.activePet" :size="180" />
         </view>
       </view>
 
+      <PetExperience :pet="pet" />
       <view class="stats2">
         <ProgressBar label="🍚 饱食度" :value="pet.satiety" color="#FF6B6B" />
         <ProgressBar label="😺 心情值" :value="pet.mood" color="#3FCFC0" />
@@ -67,18 +68,22 @@
       </view>
     </view>
     <AppTabBar :current="3" />
+    <PetCelebration v-if="reward" :pet="pet" :reward="reward" @close="reward = null" />
   </view>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import PetCelebration from '@/components/PetCelebration.vue'
+import { growthIndex, growthNames } from '@/data/kitten'
+import { computed, ref } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import AppStatusBar from '@/components/AppStatusBar.vue'
 import AppTabBar from '@/components/AppTabBar.vue'
 import AppIcon from '@/components/AppIcon.vue'
+import PetExperience from '@/components/PetExperience.vue'
 import PetAvatar from '@/components/PetAvatar.vue'
 import ProgressBar from '@/components/ProgressBar.vue'
-import { speciesOf, getBreed } from '@/data/pets'
+import { speciesOf, getBreed, STARTER_BREED } from '@/data/pets'
 import { actionSvg } from '@/data/svgs'
 import { decorMap } from '@/data/decorations'
 import { useUserStore } from '@/stores/user'
@@ -100,7 +105,12 @@ const wallDecor = computed(() => decorUri('wall'))
 const cornerDecor = computed(() => decorUri('corner'))
 const floorDecor = computed(() => decorUri('floor'))
 
+const reward = ref<typeof petStore.celebration>(null)
 onShow(() => {
+  if (petStore.celebration?.breed === user.activePet) {
+    reward.value = petStore.celebration
+    petStore.celebration = null
+  }
   coin.ensureToday()
   petStore.decay()
 })
@@ -115,12 +125,18 @@ const switcherIds = computed(() =>
 const showMoreChip = computed(() => user.visibleOwnedPets.length > MAX_CHIPS)
 
 const pet = computed(() => petStore.view(user.activePet))
+const growthStage = computed(() => {
+  if (user.activePet !== STARTER_BREED) return ''
+  const level = pet.value.level
+  return ' · ' + growthNames[growthIndex(level)]
+})
 const levelName = computed(() => speciesOf(user.activePet).levelNames[pet.value.level - 1])
 const bubble = computed(() => {
   const lines = speciesOf(user.activePet).lines
   return lines[pet.value.level % lines.length]
 })
 
+const companion = ref<InstanceType<typeof PetAvatar>>()
 const actions = [
   { key: 'feed', label: '喂食', cost: '-10 币' },
   { key: 'play', label: '玩耍', cost: '-20 币' },
@@ -130,6 +146,7 @@ const actions = [
 
 function doAction(action: 'feed' | 'play' | 'bath' | 'touch') {
   const res = petStore.interact(user.activePet, action)
+  if (res.ok && action === 'touch') companion.value?.pat()
   uni.showToast({ title: res.message, icon: 'none' })
 }
 
@@ -207,7 +224,7 @@ function goShop() {
 
 .room {
   margin-top: 12px;
-  height: 286px;
+  height: 306px;
   border-radius: 20px;
   background: linear-gradient(160deg, #DFF6F2, #EAF0FF);
   position: relative;
@@ -238,6 +255,8 @@ function goShop() {
     white-space: nowrap;
     z-index: 4;
   }
+  .chat.raised { top: 45px; }
+  .bigpet.grown { bottom: 25px; }
   .bigpet { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); width: 180px; height: 180px; z-index: 3; }
 }
 
